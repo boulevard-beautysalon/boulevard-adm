@@ -13,6 +13,7 @@ export const servicePage = defineType({
   groups: [
     {name: 'main', title: 'Основне', default: true},
     {name: 'content', title: 'Контент'},
+    {name: 'gallery', title: 'Галерея'},
     {name: 'links', title: 'Посилання'},
     {name: 'seo', title: 'SEO'},
   ],
@@ -122,6 +123,35 @@ export const servicePage = defineType({
       ],
     }),
     defineField({
+      name: 'gallery',
+      title: 'Галерея фото',
+      description:
+        'Фото робіт і салону: на сайті гортаються свайпом і відкриваються на весь екран зі збільшенням. Перетягуйте, щоб змінити порядок.',
+      type: 'array',
+      group: 'gallery',
+      options: {layout: 'grid'},
+      of: [
+        defineArrayMember({
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt-текст (описово, датською)',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'caption',
+              title: 'Підпис (необовʼязково)',
+              type: 'string',
+            }),
+          ],
+        }),
+      ],
+      validation: (Rule) => Rule.max(30),
+    }),
+    defineField({
       name: 'priceTable',
       title: 'Ціни',
       type: 'array',
@@ -216,19 +246,19 @@ export const servicePage = defineType({
     }),
     defineField({
       name: 'relatedServices',
-      title: 'Сусідні послуги (2)',
+      title: 'Сусідні послуги (2–4)',
       type: 'array',
       group: 'links',
       of: [defineArrayMember({type: 'reference', to: [{type: 'servicePage'}]})],
-      validation: (Rule) => Rule.max(3).unique(),
+      validation: (Rule) => Rule.max(6).unique(),
     }),
     defineField({
       name: 'relatedPosts',
-      title: 'Статті блогу на тему (1–2)',
+      title: 'Статті блогу на тему (2–6)',
       type: 'array',
       group: 'links',
       of: [defineArrayMember({type: 'reference', to: [{type: 'blogPost'}]})],
-      validation: (Rule) => Rule.max(3).unique(),
+      validation: (Rule) => Rule.max(6).unique(),
     }),
     defineField({
       name: 'updatedAt',
