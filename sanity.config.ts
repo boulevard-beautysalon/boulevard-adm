@@ -96,6 +96,15 @@ export default defineConfig({
                           .defaultOrdering([{field: 'title', direction: 'asc'}]),
                       ),
                     S.listItem()
+                      .title('Сторінки послуг (SEO)')
+                      .schemaType('servicePage')
+                      .child(
+                        S.documentList()
+                          .title('Сторінки послуг (SEO)')
+                          .filter('_type == "servicePage"')
+                          .defaultOrdering([{field: 'order', direction: 'asc'}]),
+                      ),
+                    S.listItem()
                       .id('servicesFaq')
                       .title('FAQ для сторінки послуг')
                       .child(
