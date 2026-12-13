@@ -5,6 +5,22 @@ export const blogPost = defineType({
   title: 'Стаття блогу',
   type: 'document',
   fields: [
+    defineField({
+      name: 'category',
+      type: 'string',
+      title: 'Рубрика',
+      description: 'Для фільтра на сторінці блогу і схожих статей',
+      options: {
+        list: [
+          {title: 'Voks', value: 'voks'},
+          {title: 'Ansigt & hud', value: 'ansigt'},
+          {title: 'Bryn & vipper', value: 'bryn-vipper'},
+          {title: 'Negle', value: 'negle'},
+          {title: 'Krop', value: 'krop'},
+        ],
+        layout: 'radio',
+      },
+    }),
     // Hero секція
     defineField({
       name: 'heroTitle',
