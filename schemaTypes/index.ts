@@ -5,6 +5,7 @@ import {faqSection} from './faqSection'
 import {giftCard} from './giftCard'
 import {homeFaq} from './homeFaq'
 import {homePageSeo} from './homePageSeo'
+import {legalPage} from './legalPage'
 import {results} from './results'
 import {resultsBeforeAfterCard} from './resultsBeforeAfterCard'
 import {resultsImageCard} from './resultsImageCard'
@@ -24,6 +25,7 @@ export const schemaTypes = [
   giftCard,
   homeFaq,
   homePageSeo,
+  legalPage,
   results,
   resultsBeforeAfterCard,
   resultsImageCard,

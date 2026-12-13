@@ -158,6 +158,20 @@ export default defineConfig({
                   ]),
               ),
             bilingualList(S, 'blogPost', 'Статті блогу', [{field: '_createdAt', direction: 'desc'}]),
+            S.listItem()
+              .id('legalPages')
+              .title('Юридичні сторінки (кукіс, політики, умови)')
+              .schemaType('legalPage')
+              .child(
+                S.documentList()
+                  .title('Юридичні сторінки')
+                  .schemaType('legalPage')
+                  .filter('_type == "legalPage"')
+                  .defaultOrdering([
+                    {field: 'pageKey', direction: 'asc'},
+                    {field: 'language', direction: 'asc'},
+                  ]),
+              ),
           ]),
     }),
     visionTool(),
