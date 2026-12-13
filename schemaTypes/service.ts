@@ -1,10 +1,13 @@
 import {defineField, defineType} from 'sanity'
+import {languageField, translationOfField} from './i18nFields'
 
 export const service = defineType({
   name: 'service',
   title: 'Послуга',
   type: 'document',
   fields: [
+    languageField(),
+    translationOfField('service'),
     defineField({
       name: 'title',
       title: 'Заголовок',

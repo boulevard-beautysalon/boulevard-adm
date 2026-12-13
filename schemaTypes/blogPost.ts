@@ -1,10 +1,13 @@
 import {defineField, defineType} from 'sanity'
+import {languageField, translationOfField} from './i18nFields'
 
 export const blogPost = defineType({
   name: 'blogPost',
   title: 'Стаття блогу',
   type: 'document',
   fields: [
+    languageField(),
+    translationOfField('blogPost'),
     defineField({
       name: 'category',
       type: 'string',
@@ -181,12 +184,14 @@ export const blogPost = defineType({
       title: 'heroTitle',
       slug: 'slug.current',
       image: 'heroMobileImage',
+      language: 'language',
     },
     prepare(selection) {
-      const {title, slug, image} = selection
+      const {title, slug, image, language} = selection
+      const prefix = language === 'en' ? '🇬🇧 /en/blog' : '🇩🇰 /blog'
       return {
         title: title || 'Без назви',
-        subtitle: slug ? `/${slug}` : 'Slug не налаштований',
+        subtitle: slug ? `${prefix}/${slug}` : 'Slug не налаштований',
         media: image,
       }
     },

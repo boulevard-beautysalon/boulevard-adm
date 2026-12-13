@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {languageField} from './i18nFields'
 
 export const homeFaq = defineType({
   name: 'homeFaq',
@@ -8,6 +9,7 @@ export const homeFaq = defineType({
     title: 'FAQ для головної сторінки',
   },
   fields: [
+    languageField(),
     defineField({
       name: 'title',
       title: 'Заголовок',
