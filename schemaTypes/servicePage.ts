@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {languageField, translationOfField} from './i18nFields'
 
 /**
  * SEO landing page for one service, served at /{slug}
@@ -18,6 +19,8 @@ export const servicePage = defineType({
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    languageField('main'),
+    translationOfField('servicePage', 'main'),
     defineField({
       name: 'title',
       title: 'H1 (послуга + Horsens)',
@@ -279,9 +282,10 @@ export const servicePage = defineType({
     {title: 'Порядок у меню', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]},
   ],
   preview: {
-    select: {title: 'title', slug: 'slug.current', media: 'heroImage'},
-    prepare({title, slug, media}) {
-      return {title, subtitle: slug ? `/${slug}` : 'без URL', media}
+    select: {title: 'title', slug: 'slug.current', media: 'heroImage', language: 'language'},
+    prepare({title, slug, media, language}) {
+      const prefix = language === 'en' ? '🇬🇧 /en' : '🇩🇰 '
+      return {title, subtitle: slug ? `${prefix}/${slug}` : 'без URL', media}
     },
   },
 })

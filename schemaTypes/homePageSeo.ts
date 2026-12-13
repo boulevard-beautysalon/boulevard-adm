@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {languageField} from './i18nFields'
 
 const HOME_PAGE_SEO_TITLE = 'SEO для головної сторінки'
 
@@ -10,6 +11,7 @@ export const homePageSeo = defineType({
     title: HOME_PAGE_SEO_TITLE,
   },
   fields: [
+    languageField(),
     defineField({
       name: 'title',
       title: 'Заголовок',

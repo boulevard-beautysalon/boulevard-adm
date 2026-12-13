@@ -3,6 +3,85 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {table} from '@sanity/table'
 import {schemaTypes} from './schemaTypes'
+import type {StructureBuilder} from 'sanity/structure'
+
+/** Types with one document per language (Danish + English). */
+const TRANSLATABLE_LISTS = ['servicePage', 'blogPost', 'service', 'teamMember']
+const SINGLETONS = ['homeFaq', 'homePageSeo', 'results', 'servicesFaq', 'servicesPageSeo', 'workingHours']
+const TRANSLATABLE_SINGLETONS = ['homeFaq', 'homePageSeo', 'servicesFaq', 'servicesPageSeo']
+
+/** A document list split into 🇩🇰 Dansk / 🇬🇧 English. */
+function bilingualList(
+  S: StructureBuilder,
+  type: string,
+  title: string,
+  ordering: {field: string; direction: 'asc' | 'desc'}[],
+) {
+  return S.listItem()
+    .id(type)
+    .title(title)
+    .schemaType(type)
+    .child(
+      S.list()
+        .title(title)
+        .items([
+          S.listItem()
+            .id(`${type}-da`)
+            .title('🇩🇰 Dansk')
+            .schemaType(type)
+            .child(
+              S.documentList()
+                .title(`${title} · Dansk`)
+                .schemaType(type)
+                .filter('_type == $type && coalesce(language, "da") == "da"')
+                .params({type})
+                .initialValueTemplates([S.initialValueTemplateItem(type)])
+                .defaultOrdering(ordering),
+            ),
+          S.listItem()
+            .id(`${type}-en`)
+            .title('🇬🇧 English')
+            .schemaType(type)
+            .child(
+              S.documentList()
+                .title(`${title} · English`)
+                .schemaType(type)
+                .filter('_type == $type && language == "en"')
+                .params({type})
+                .initialValueTemplates([S.initialValueTemplateItem(`${type}-en`)])
+                .defaultOrdering(ordering),
+            ),
+        ]),
+    )
+}
+
+/** Singleton editor with a Danish and an English version (id and id-en). */
+function bilingualSingleton(S: StructureBuilder, id: string, title: string) {
+  return S.listItem()
+    .id(id)
+    .title(title)
+    .child(
+      S.list()
+        .title(title)
+        .items([
+          S.listItem()
+            .id(`${id}-da`)
+            .title('🇩🇰 Dansk')
+            .child(S.document().id(id).title(`${title} · Dansk`).schemaType(id).documentId(id)),
+          S.listItem()
+            .id(`${id}-en`)
+            .title('🇬🇧 English')
+            .child(
+              S.document()
+                .id(`${id}-en`)
+                .title(`${title} · English`)
+                .schemaType(id)
+                .documentId(`${id}-en`)
+                .initialValueTemplate(`${id}-en`),
+            ),
+        ]),
+    )
+}
 
 export default defineConfig({
   name: 'default',
@@ -35,18 +114,10 @@ export default defineConfig({
                           .schemaType('results')
                           .documentId('results'),
                       ),
-                    S.listItem()
-                      .title('Команда')
-                      .schemaType('teamMember')
-                      .child(
-                        S.documentList()
-                          .title('Команда')
-                          .filter('_type == "teamMember"')
-                          .defaultOrdering([
-                            {field: 'order', direction: 'asc'},
-                            {field: 'name', direction: 'asc'},
-                          ]),
-                      ),
+                    bilingualList(S, 'teamMember', 'Команда', [
+                      {field: 'order', direction: 'asc'},
+                      {field: 'name', direction: 'asc'},
+                    ]),
                     S.listItem()
                       .id('workingHours')
                       .title('Години роботи')
@@ -57,26 +128,8 @@ export default defineConfig({
                           .schemaType('workingHours')
                           .documentId('workingHours'),
                       ),
-                    S.listItem()
-                      .id('homeFaq')
-                      .title('FAQ для головної сторінки')
-                      .child(
-                        S.editor()
-                          .id('homeFaq')
-                          .title('FAQ для головної сторінки')
-                          .schemaType('homeFaq')
-                          .documentId('homeFaq'),
-                      ),
-                    S.listItem()
-                      .id('homePageSeo')
-                      .title('SEO для головної сторінки')
-                      .child(
-                        S.editor()
-                          .id('homePageSeo')
-                          .title('SEO для головної сторінки')
-                          .schemaType('homePageSeo')
-                          .documentId('homePageSeo'),
-                      ),
+                    bilingualSingleton(S, 'homeFaq', 'FAQ для головної сторінки'),
+                    bilingualSingleton(S, 'homePageSeo', 'SEO для головної сторінки'),
                   ]),
               ),
             S.listItem()
@@ -86,44 +139,10 @@ export default defineConfig({
                 S.list()
                   .title('Сторінка Послуг')
                   .items([
-                    S.listItem()
-                      .title('Послуги')
-                      .schemaType('service')
-                      .child(
-                        S.documentList()
-                          .title('Послуги')
-                          .filter('_type == "service"')
-                          .defaultOrdering([{field: 'title', direction: 'asc'}]),
-                      ),
-                    S.listItem()
-                      .title('Сторінки послуг (SEO)')
-                      .schemaType('servicePage')
-                      .child(
-                        S.documentList()
-                          .title('Сторінки послуг (SEO)')
-                          .filter('_type == "servicePage"')
-                          .defaultOrdering([{field: 'order', direction: 'asc'}]),
-                      ),
-                    S.listItem()
-                      .id('servicesFaq')
-                      .title('FAQ для сторінки послуг')
-                      .child(
-                        S.editor()
-                          .id('servicesFaq')
-                          .title('FAQ для сторінки послуг')
-                          .schemaType('servicesFaq')
-                          .documentId('servicesFaq'),
-                      ),
-                    S.listItem()
-                      .id('servicesPageSeo')
-                      .title('SEO для сторінки послуг')
-                      .child(
-                        S.editor()
-                          .id('servicesPageSeo')
-                          .title('SEO для сторінки послуг')
-                          .schemaType('servicesPageSeo')
-                          .documentId('servicesPageSeo'),
-                      ),
+                    bilingualList(S, 'service', 'Послуги', [{field: 'title', direction: 'asc'}]),
+                    bilingualList(S, 'servicePage', 'Сторінки послуг (SEO)', [{field: 'order', direction: 'asc'}]),
+                    bilingualSingleton(S, 'servicesFaq', 'FAQ для сторінки послуг'),
+                    bilingualSingleton(S, 'servicesPageSeo', 'SEO для сторінки послуг'),
                   ]),
               ),
             S.listItem()
@@ -138,15 +157,7 @@ export default defineConfig({
                     {field: 'amount', direction: 'asc'},
                   ]),
               ),
-            S.listItem()
-              .title('Статті блогу')
-              .schemaType('blogPost')
-              .child(
-                S.documentList()
-                  .title('Статті блогу')
-                  .filter('_type == "blogPost"')
-                  .defaultOrdering([{field: '_createdAt', direction: 'desc'}]),
-              ),
+            bilingualList(S, 'blogPost', 'Статті блогу', [{field: '_createdAt', direction: 'desc'}]),
           ]),
     }),
     visionTool(),
@@ -157,14 +168,7 @@ export default defineConfig({
       if (creationContext.type === 'global') {
         return prev.filter(
           (templateItem) =>
-            ![
-              'homeFaq',
-              'homePageSeo',
-              'results',
-              'servicesFaq',
-              'servicesPageSeo',
-              'workingHours',
-            ].includes(
+            ![...SINGLETONS, ...TRANSLATABLE_SINGLETONS.map((id) => `${id}-en`)].includes(
               templateItem.templateId,
             ),
         )
@@ -173,14 +177,7 @@ export default defineConfig({
     },
     actions: (prev, context) => {
       if (
-        [
-          'homeFaq',
-          'homePageSeo',
-          'results',
-          'servicesFaq',
-          'servicesPageSeo',
-          'workingHours',
-        ].includes(context.schemaType)
+        SINGLETONS.includes(context.schemaType)
       ) {
         return prev.filter(({action}) => action !== 'duplicate')
       }
@@ -190,5 +187,15 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+    // "New document" in the English lists starts with language = en.
+    templates: (prev) => [
+      ...prev,
+      ...[...TRANSLATABLE_LISTS, ...TRANSLATABLE_SINGLETONS].map((type) => ({
+        id: `${type}-en`,
+        title: `${type} (English)`,
+        schemaType: type,
+        value: {language: 'en'},
+      })),
+    ],
   },
 })

@@ -1,10 +1,13 @@
 import {defineField, defineType} from 'sanity'
+import {languageField, translationOfField} from './i18nFields'
 
 export const teamMember = defineType({
   name: 'teamMember',
   title: 'Команда',
   type: 'document',
   fields: [
+    languageField(),
+    translationOfField('teamMember'),
     defineField({
       name: 'photo',
       title: 'Фото',
