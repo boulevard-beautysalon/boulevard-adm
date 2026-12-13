@@ -1,13 +1,14 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const LEGAL_PAGE_KEYS = [
+  {value: 'about', title: 'Про нас (/om-os) — сторінка для Google і AI'},
   {value: 'privacy', title: 'Політика конфіденційності (/privatlivspolitik)'},
   {value: 'cookies', title: 'Політика cookies (/cookiepolitik)'},
   {value: 'terms', title: 'Умови торгівлі (/handelsbetingelser)'},
 ]
 
 /**
- * Legal pages (privacy, cookies, terms). One document per page and language,
+ * Info pages: "Om os" (about) and the legal pages (privacy, cookies, terms). One document per page and language,
  * ids legalPage-<key>-<da|en>. The site URL is fixed by the page key.
  */
 export const legalPage = defineType({
