@@ -10,6 +10,7 @@ import {resultsBeforeAfterCard} from './resultsBeforeAfterCard'
 import {resultsImageCard} from './resultsImageCard'
 import {seoSettings} from './seoSettings'
 import {service} from './service'
+import {servicePage} from './servicePage'
 import {servicesFaq} from './servicesFaq'
 import {servicesPageSeo} from './servicesPageSeo'
 import {teamMember} from './teamMember'
@@ -28,6 +29,7 @@ export const schemaTypes = [
   resultsImageCard,
   seoSettings,
   service,
+  servicePage,
   servicesFaq,
   servicesPageSeo,
   teamMember,
