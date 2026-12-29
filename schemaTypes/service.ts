@@ -94,6 +94,14 @@ export const service = defineType({
       title: 'Зображення для головної сторінки',
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Альтернативний текст',
+          type: 'string',
+          description: 'Що видно на фото, мовою цього документа. Для доступності та SEO',
+        }),
+      ],
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -101,6 +109,14 @@ export const service = defineType({
       title: 'Зображення для сторінки послуг (мобільна версія)',
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Альтернативний текст',
+          type: 'string',
+          description: 'Що видно на фото, мовою цього документа. Для доступності та SEO',
+        }),
+      ],
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -108,6 +124,14 @@ export const service = defineType({
       title: 'Зображення для сторінки послуг (десктоп)',
       type: 'image',
       options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Альтернативний текст',
+          type: 'string',
+          description: 'Що видно на фото, мовою цього документа. Для доступності та SEO',
+        }),
+      ],
       validation: (Rule) => Rule.required(),
     }),
     defineField({
